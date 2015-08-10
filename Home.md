@@ -1,1 +1,3 @@
-Welcome to the NiKom wiki!
+This is the NiKom wiki!
+
+* [[Code style guide|StyleGuide]]
