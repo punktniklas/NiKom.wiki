@@ -7,3 +7,7 @@ Even though the original code may not have the best (or very consistent) style h
 * Try keeping lines shorter than 80 characters.
 
 * The opening brace for a method/if/for/while/etc should be on the same line, not on its own on the line below.
+
+* Function names should generally be camelCase. Functions that are local to a module (C source file) should start with a lower case character. Functions that are exported and library functions should start with a upper case character.
+
+* Functions that implement a NiKom command should start with "Cmd_". E.g. "Cmd_ChangeUser()".
