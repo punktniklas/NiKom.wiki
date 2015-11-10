@@ -1,6 +1,10 @@
 If you want to contribute to this project you are very welcome to do so! It could be in the form of bug reports, feature requests, code changes or whatever. For changes please start by filing an issue for what you want to do, even when you plan on doing it yourself. Then there can be a discussion on the issue if it's something that is feasible and desired and maybe how the solution should be. Minor, simple bug fixes may not always need an issue though.
 
-Any changes made should be compiled and tested. So you are going to need an Amiga environment to make changes to the code. The master branch should always be in a deployable state so don't make a pull request (to the master branch at least) until the change you're working on doesn't break anything. That doesn't mean that a big new feature need to be submitted as one big pull request. Please break things down into smaller pieces that can be implemented one by one.
+Any changes made should be compiled and tested. So you are going to need an Amiga environment to make changes to the code. It's probably more convenient to use an emulator like [FS-UAE](http://fs-uae.net/) than actual Amiga hardware. As far as I know there is no git port to Amiga OS and with an emulator you can have a shared filesystem with the host operating system where you can use git. (I also do editing of source files in Emacs under Linux and then compile and run in the emulated Amiga environment.)
+
+If you don't have any copy of Amiga OS (Kickstart, Workbench etc) to run in the emulator and don't know where to get hold of one it can be purchased from the [Amiga Forever project](http://www.amigaforever.com/). The company behind Amiga Forever, Cloanto, is the current rights holder of the original Amiga OS components. The documentation for FS-UAE also has some pointers on how to get hold of Amiga OS or how to extract it from an actual Amiga.
+
+The master branch should always be in a deployable state so don't make a pull request (to the master branch at least) until the change you're working on doesn't break anything. That doesn't mean that a big new feature need to be submitted as one big pull request. Please break things down into smaller pieces that can be implemented one by one.
 
 Some other guidelines are:
 
