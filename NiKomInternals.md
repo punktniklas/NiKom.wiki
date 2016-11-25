@@ -19,6 +19,15 @@ Then at some point I realized what that "Semaphores" chapter in the Rom Kernel M
 # NiKomCon/NiKomSer
 NiKomCon and NiKomSer are the two different node types that runs the login sessions for users. They have a mostly shared code base with e.g. IO functions being implemented differently for the two.
 
-The function connection() in NiKFuncs.c can be seen as the starting point for the shared code base. It is called when the user has successfully enter username and password and is being let into the system. It contains the main command loop. When the program leaves this loop it will also return from the connection() function and the user is logged out.
+The function connection() in NiKFuncs.c can be seen as the starting point for the shared code base. It is called when the user has successfully entered username and password and is being let into the system. When the program returns from connection() the user is logged out.
 
-At various points the function prompt() is called. It will present the user with a command prompt (exactly what it says depends on the command number that is being sent as an argument). It will then read a string from the user and parse it. The result is a number that indicates a command that has been given and that the prompt() function tries to execute. There are also a bunch of negative numbers that indicate various special cases, such as that the user wants to stop reading the current tree of replies and go to the next forum instead. There are separate (sometimes recursive) functions to read texts in a forum, in a tree of replies etc that all needs to handle these special cases similarly and propagate the values. This could be done much much simpler! :-)
+The main command loop and the KOM "engine" was completely re-written at the end of 2015. If you have tried to read the code before this and gave up before it was so complicated you will hopefully find it nicer now!
+
+At the end of connection() the function KomLoop() is called. This is the main command loop that serves as the engine of the KOM interface. It has a simple loop that will go on until the user should be logged out (either because the user wants to or because the user is forced to). It will first figure out what the default command should be (the one that is displayed in the prompt) and then display the prompt and let the user enter a command.
+
+At some point the function DoExecuteCommand() will be called that will actually execute a command (either as typed by the user or from the default command). This is a big switch statement that calls the right command function. The format of a command function is, from now on:
+
+    void Cmd_MyCommand(void);
+
+The command function is responsible, whenever it does any kind of user IO, to check whether the user should be logged out (either by checking return values of the IO functions or by calling ImmediateLogout()) and in this case return as fast as possible.
+Legacy command functions have different names and also typically return certain (sometimes magic..) values to indicate why it is returning. This is not necessary anymore. The return value is not ignored.
