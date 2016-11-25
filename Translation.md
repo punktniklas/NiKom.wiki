@@ -45,3 +45,5 @@ A large part of the code are still of the older style when the function SendStri
     puttekn(outbuffer, -1);
 
 Before translating this it should be converted into the newer style using SendString(). The function puttekn() is deprecated and should sometime in the far future be removed.
+
+There are obviously plenty of places where the conversion is not as straightforward as this. They will need to be dealt with on an individual basis.
