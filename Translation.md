@@ -11,7 +11,7 @@ Code that outputs the hardcoded Swedish strings usually look something like this
 To make this string translatable we need to first define it NiKom.cd
 
     MSG_LOGGED_IN_ON_NODE (501//)
-    \r\nYou are logged in on node %d.\r\n
+    You are logged in on node %d.
 
 In the bracket after the name we have defined which id number this strings should have (501). You can also define the minimum and maximum allowed length of the strings. This is currently not used in the NiKom catalog.
 
@@ -19,7 +19,13 @@ Now we can change to code to use this new catalog string.
 
     #include "Languages.h"
 
-    SendString(CATSTR(MSG_LOGGED_IN_ON_NODE), nodnr);
+    SendStringCat("\r\n%s\r\n", CATSTR(MSG_LOGGED_IN_ON_NODE), nodnr);
+
+SendStringCat() is a special version of the more generic SendString() method. The first argument must contains a single "%s" together with any needed line breaks and white space characters. This will first be formatted using the catalog string. The resulting string will then be formatted using the printf() style arguments coming after the catalog string.
+If the catalog string doesn't contain any formatting placeholders the regular SendString() can be used.
+
+    SendString("\r\n%s\r\n", CATSTR(MSG_NO_FORMATTING));
+
 
 The macro CATSTR will be expanded to the following
 
@@ -30,13 +36,10 @@ The first argument is the global variable that holds the catalog that is used ri
 Finally we should enter the Swedish translation in NiKom_svenska.ct.
 
     MSG_LOGGED_IN_ON_NODE
-    \r\nDu är inloggad på nod %d.\r\n
-    ; \r\nYou are logged in on node %d.\r\n
+    Du är inloggad på nod %d.
+    ; You are logged in on node %d.
 
 The last line is a comment with the original text. This is not technically necessary but probably a good idea to see what is actually translated.
-
-### Newlines
-As you probably have noticed newline characters (\r and \n) are included in the catalog strings. I'm still going back and forth whether this is a good idea or not. It makes it easier to convert the code but may look a bit noisy in the catalog files.
 
 ### Legacy code
 A large part of the code are still of the older style when the function SendString() didn't exist. (Since I back in the days didn't realize that you could implement your own vararg function in the same style as printf()..) This legacy code usually look like this:
