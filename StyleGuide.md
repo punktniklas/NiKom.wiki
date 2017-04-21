@@ -15,3 +15,5 @@ Even though the original code may not have the best (or very consistent) style h
 * There should normally be spaces between operators and operands. I.e. `foo = 2 + 3` and not `foo=2+3`. There should also normally be spaces after commas and semicolons. I.e. `foo(1, 2)` and not `foo(1,2)` and `for(i = 0; i < 10; i++)` and not `for(i = 0;i < 10;i++)`.
 
 * Avoid treating integers like booleans. If you want to check whether an integer is 0 then prefer `foo == 0` over `!foo`. Also for characters prefer `ch == '\0'` over `ch == 0` or `!ch`. On the other hand if the variable is functionally a boolean then `if(!userIsAwesome)` is preferred.
+
+* Iteration counters should be called i, j etc and not x, y etc. I.e. `for(i = 0; i < 10; i++)` and not `for(x = 0; x < 10; x++)`
