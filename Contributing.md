@@ -13,3 +13,21 @@ Some other guidelines are:
 3. The "swenglishness" of the code should be reduced over time. The code should as far as possible be in English and not in Swedish.
 
 Also see the [[Code style guide|StyleGuide]]
+
+## Compiling
+
+NiKom is compiled with the SAS/C compiler for Amiga OS. The last version of it is 6.58. It was once a commercial product but you should be able to find it for download with some searching. Once SAS/C is properly installed you can build all of NiKom using the "buildall" script. It takes one parameter which is either "dev", "bin" or "full".
+* Dev - builds the main binaries. Only builds the 68020 version.
+* Bin - Builds a binary distribution which includes all binaries (both 68000 and 68020) together with release notes and license.
+* Full - Builds a full distribution that includes documentation, text files, ARexx scripts etc.
+
+```
+> execute buildall dev
+```
+
+If not parameter is given it will default to "dev".
+
+To get started with development you probably want to first execute "buildall dev". Then you can go into the directory of the component you want to work on and make incremental compilation with "smake". The compiled binary can be found in "NoDebug/68020".
+
+### GNU C
+There is work underway to make it possible to compile NiKom with GCC in Linux. This is not fully working yet though.
